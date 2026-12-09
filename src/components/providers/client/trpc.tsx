@@ -11,7 +11,7 @@ import type { PropsWithChildren } from 'react';
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { createTRPCClient, httpBatchStreamLink, loggerLink } from '@trpc/client';
+import { createTRPCClient, httpBatchStreamLink, loggerLink, routerType } from '@trpc/client';
 import { createTRPCContext } from '@trpc/tanstack-react-query';
 import SuperJSON from 'superjson';
 
@@ -31,7 +31,7 @@ export const {
   TRPCProvider: TRPCContextProvider,
   useTRPC,
   useTRPCClient
-} = createTRPCContext<AppRouter>();
+} = createTRPCContext({ router: routerType<AppRouter>() });
 export type RouterInputs = inferRouterInputs<AppRouter>;
 export type RouterOutputs = inferRouterOutputs<AppRouter>;
 
@@ -41,7 +41,8 @@ export function TRPCProvider({ children }: TTRPCProvider) {
   const queryClient = getQueryClient();
 
   const [trpcClient, _] = useState(() =>
-    createTRPCClient<AppRouter>({
+    createTRPCClient({
+      router: routerType<AppRouter>(),
       links: [
         loggerLink({
           enabled: (op) =>

@@ -1,5 +1,6 @@
 /* eslint-disable sonarjs/prefer-read-only-props */
 /* eslint-disable @typescript-eslint/no-restricted-imports */
+/* eslint-disable @typescript-eslint/consistent-type-imports */
 
 'use client';
 

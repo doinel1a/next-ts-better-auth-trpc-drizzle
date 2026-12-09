@@ -1,5 +1,3 @@
-/* eslint-disable sonarjs/pseudo-random */
-
 import type { TSession } from '@/server/auth';
 
 import { initTRPC, TRPCError } from '@trpc/server';

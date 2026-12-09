@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-restricted-imports */
+/* eslint-disable @typescript-eslint/consistent-type-imports */
 
 'use client';
 
